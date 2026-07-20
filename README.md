@@ -1,50 +1,51 @@
-# Welcome to your Expo app 👋
+# Smart Field Survey & Inspection App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A complete React Native application built with Expo to manage field surveys and inspections. This project leverages various device capabilities via Expo APIs, wrapped in a modern, responsive UI.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Module 1 - Dashboard:** Welcome screen, student details, today's survey count, quick action cards, custom app header, and a summary of recent surveys.
+- **Module 2 - Create Survey:** Form with validation for required fields like Site Name, Client Name, Description, Priority, and Date.
+- **Module 3 - Camera:** Request permissions, capture photos, preview images, display capture time, retake/delete photos with confirmation alerts, and loading indicators.
+- **Module 4 - Location:** Request permissions, display Latitude & Longitude, display accuracy, refresh location, and copy current location to clipboard with success alerts.
+- **Module 5 - Contacts:** Request permissions, fetch and search device contacts, contact counter, pull-to-refresh, contact avatars, copy contact numbers, and handle empty states.
+- **Module 6 - Clipboard:** Copy survey IDs, copy contact numbers, copy current locations, paste notes, and clear clipboard data.
+- **Module 7 - Survey Preview:** Consolidates all data (Site Details, Client, Photo, Contact, Location, and Notes) for final review, editing, and submission.
+- **Module 8 - Survey History:** Display surveys using `FlatList`, view survey details, search history, filter by priority, and delete surveys with confirmation.
 
+## Navigation Structure
+
+The app utilizes a dual-navigation system via **Expo Router**:
+- **Bottom Tabs:** Dashboard, New Survey, History, Profile
+- **Drawer:** Dashboard, Survey, Camera, Contacts, Location, Clipboard, Settings
+
+## Technologies & Core Concepts
+
+- **Framework:** React Native / Expo (SDK 54)
+- **State Management:** React Context API & AsyncStorage
+- **Core Components:** `View`, `Text`, `Image`, `Button`, `Pressable`, `FlatList`, `ScrollView`, `TextInput`, `Alert`, `ActivityIndicator`, `RefreshControl`
+- **Hooks:** `useState`, `useEffect`
+- **Expo APIs:**
+  - `expo-camera`
+  - `expo-contacts`
+  - `expo-location`
+  - `expo-clipboard`
+
+## Setup & Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/amankumar1508/Smart-field.git
+   ```
+2. Navigate into the project folder:
+   ```bash
+   cd Smart-field
+   ```
+3. Install dependencies:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+4. Start the Expo development server:
    ```bash
-   npx expo start
+   npx expo start -c
    ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
