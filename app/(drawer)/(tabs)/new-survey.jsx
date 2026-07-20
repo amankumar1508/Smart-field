@@ -126,6 +126,21 @@ export default function NewSurvey() {
             {currentDraft.contact && <Ionicons name="checkmark-circle" size={18} color="#2E7D32" style={styles.checkIcon} />}
           </TouchableOpacity>
         </View>
+
+        {/* Display the actual attached data values so the user can see them */}
+        {(currentDraft.location || currentDraft.contact || currentDraft.photoUri) && (
+          <View style={styles.attachedDataBox}>
+            {currentDraft.location && (
+              <Text style={styles.attachedDataText}>📍 Lat: {currentDraft.location.latitude.toFixed(4)}, Lng: {currentDraft.location.longitude.toFixed(4)}</Text>
+            )}
+            {currentDraft.contact && (
+              <Text style={styles.attachedDataText}>👥 {currentDraft.contact.name || 'Contact'} ({currentDraft.contact.number})</Text>
+            )}
+            {currentDraft.photoUri && (
+              <Text style={styles.attachedDataText}>📷 Photo Attached</Text>
+            )}
+          </View>
+        )}
       </View>
 
       <TouchableOpacity style={styles.submitBtn} onPress={validateAndProceed}>
@@ -179,4 +194,6 @@ const styles = StyleSheet.create({
   },
   attachmentText: { marginTop: 8, fontSize: 12, fontWeight: '600', color: '#005BBB' },
   checkIcon: { position: 'absolute', top: 5, right: 5 },
+  attachedDataBox: { marginTop: 15, padding: 12, backgroundColor: '#E8F5E9', borderRadius: 8, borderWidth: 1, borderColor: '#C8E6C9' },
+  attachedDataText: { fontSize: 13, color: '#2E7D32', marginBottom: 4, fontWeight: '500' },
 });

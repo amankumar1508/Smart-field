@@ -7,15 +7,21 @@ export default function SettingsScreen() {
   const [notifications, setNotifications] = React.useState(true);
   const [locationTracking, setLocationTracking] = React.useState(true);
 
+  const containerBg = darkTheme ? '#121212' : '#F8F9FA';
+  const cardBg = darkTheme ? '#1E1E1E' : '#fff';
+  const textColor = darkTheme ? '#FFF' : '#333';
+  const subTextColor = darkTheme ? '#AAA' : '#555';
+  const borderColor = darkTheme ? '#333' : '#E0E0E0';
+
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: containerBg }]}>
       <Text style={styles.headerTitle}>App Preferences</Text>
       
-      <View style={styles.section}>
-        <View style={styles.settingRow}>
+      <View style={[styles.section, { backgroundColor: cardBg, borderColor }]}>
+        <View style={[styles.settingRow, { borderBottomColor: borderColor }]}>
           <View style={styles.settingLeft}>
-            <Ionicons name="moon-outline" size={24} color="#555" />
-            <Text style={styles.settingText}>Dark Theme</Text>
+            <Ionicons name="moon-outline" size={24} color={subTextColor} />
+            <Text style={[styles.settingText, { color: textColor }]}>Dark Theme</Text>
           </View>
           <Switch
             value={darkTheme}
@@ -24,10 +30,10 @@ export default function SettingsScreen() {
           />
         </View>
 
-        <View style={styles.settingRow}>
+        <View style={[styles.settingRow, { borderBottomColor: borderColor }]}>
           <View style={styles.settingLeft}>
-            <Ionicons name="notifications-outline" size={24} color="#555" />
-            <Text style={styles.settingText}>Push Notifications</Text>
+            <Ionicons name="notifications-outline" size={24} color={subTextColor} />
+            <Text style={[styles.settingText, { color: textColor }]}>Push Notifications</Text>
           </View>
           <Switch
             value={notifications}
@@ -38,8 +44,8 @@ export default function SettingsScreen() {
 
         <View style={[styles.settingRow, { borderBottomWidth: 0 }]}>
           <View style={styles.settingLeft}>
-            <Ionicons name="location-outline" size={24} color="#555" />
-            <Text style={styles.settingText}>Location Tracking</Text>
+            <Ionicons name="location-outline" size={24} color={subTextColor} />
+            <Text style={[styles.settingText, { color: textColor }]}>Location Tracking</Text>
           </View>
           <Switch
             value={locationTracking}
@@ -51,14 +57,14 @@ export default function SettingsScreen() {
 
       <Text style={styles.headerTitle}>Support</Text>
 
-      <View style={styles.section}>
-        <TouchableOpacity style={styles.linkRow}>
-          <Text style={styles.linkText}>Help Center</Text>
-          <Ionicons name="open-outline" size={20} color="#888" />
+      <View style={[styles.section, { backgroundColor: cardBg, borderColor }]}>
+        <TouchableOpacity style={[styles.linkRow, { borderBottomColor: borderColor }]}>
+          <Text style={[styles.linkText, { color: textColor }]}>Help Center</Text>
+          <Ionicons name="open-outline" size={20} color={subTextColor} />
         </TouchableOpacity>
         <TouchableOpacity style={[styles.linkRow, { borderBottomWidth: 0 }]}>
-          <Text style={styles.linkText}>Privacy Policy</Text>
-          <Ionicons name="open-outline" size={20} color="#888" />
+          <Text style={[styles.linkText, { color: textColor }]}>Privacy Policy</Text>
+          <Ionicons name="open-outline" size={20} color={subTextColor} />
         </TouchableOpacity>
       </View>
       
