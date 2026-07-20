@@ -30,8 +30,15 @@ export default function LocationScreen() {
     }
 
     try {
-      let loc = await Location.getCurrentPositionAsync({});
-      if (!loc) loc = await Location.getLastKnownPositionAsync();
+      // Step 1: Try to get the last known location (instant, works indoors, doesn't need fresh GPS lock)
+      let loc = await Location.getLastKnownPositionAsync({
+        maxAge: 60000 // Accept location if it's within the last 60 seconds
+      });
+      
+      // Step 2: If no recent location, try to get a fresh one but with Balanced accuracy so it doesn't timeout
+      if (!loc) {
+        loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      }
       
       if (loc) {
         setLocation(loc);
@@ -41,14 +48,14 @@ export default function LocationScreen() {
           accuracy: loc.coords.accuracy,
         });
       } else {
-        throw new Error('Empty');
+        throw new Error('Location is null');
       }
     } catch (_e) {
-      // Fallback for emulators without GPS
-      const mockLoc = { coords: { latitude: 37.7749, longitude: -122.4194, accuracy: 5.0 } };
-      setLocation(mockLoc);
-      updateDraft('location', mockLoc.coords);
-      setErrorMsg('GPS unavailable. Using simulated location.');
+      Alert.alert(
+        'GPS Signal Lost',
+        'Could not fetch your real location. Please ensure Location Services (GPS) are turned ON in your phone settings and try again outside.'
+      );
+      setErrorMsg('Make sure your phone GPS is turned ON.');
     }
     setLoading(false);
   };
